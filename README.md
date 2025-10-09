@@ -109,7 +109,9 @@ ssh -i cba_keypair.pem ec2-user@<bastion-public-ip>
 ```
 
 ### 2. Testing Web Tier
-# Open in web browser:
+Copy your internet-facing load balancer DNS Link
+```bash
+Open in web browser:
 http://internet-facing-lb-xxx.eu-west-2.elb.amazonaws.com
 ```
 
