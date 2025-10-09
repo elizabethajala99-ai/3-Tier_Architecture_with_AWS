@@ -108,7 +108,18 @@ Important variables that need to be set:
 ssh -i cba_keypair.pem ec2-user@<bastion-public-ip>
 ```
 
-### 2. Testing Application Tier
+### 2. Testing Web Tier
+# Open in web browser:
+http://internet-facing-lb-xxx.eu-west-2.elb.amazonaws.com
+```
+
+From bastion host:
+```bash
+# Or SSH to web instances
+ssh -i ~/.ssh/cba_keypair.pem ec2-user@<web-instance-private-ip>
+```
+
+### 3. Testing Application Tier
 From bastion host:
 ```bash
 # Test internal ALB
@@ -118,7 +129,7 @@ curl internal-app-internal-lb-xxx.eu-west-2.elb.amazonaws.com:8080/app.html
 ssh -i cba_keypair.pem ec2-user@<app-instance-private-ip>
 ```
 
-### 3. Testing Database Tier
+### 4. Testing Database Tier
 From app instances:
 ```bash
 # Connect to master (read/write)
