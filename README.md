@@ -52,8 +52,7 @@ This project implements a secure, scalable three-tier architecture on AWS using 
 
 ## Directory Structure
 ```
-.
-├── apptier.tf          # Application tier configuration
+├── apptier.tf         # Application tier configuration
 ├── bastion.tf         # Bastion host configuration
 ├── datatier.tf        # Database tier configuration
 ├── networking.tf      # VPC and network configuration
