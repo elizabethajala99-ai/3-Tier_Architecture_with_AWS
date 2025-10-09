@@ -36,11 +36,35 @@ This project implements a secure, scalable three-tier architecture on AWS using 
 - Parameter group configured for UTF-8 encoding
 
 ### Security
-- Bastion host in public subnet 1 for secure SSH access
-- Security groups controlling traffic between tiers
+- Bastion host in public subnet 1 for secure SSH admin access
+- Application Load balancer in public subnet directs requests to autoscaling group in private subnet
 - All application components (web, app, database) in private subnets
 - Network ACLs for additional security
 - Encrypted root volumes for all instances
+- Security groups with least privilege access controlling traffic between tiers:
+   - Web tier: Allows HTTP/HTTPS from internet
+   - App tier: Allows traffic only from web tier
+   - Database: Allows traffic only from app tier
+   - Bastion: Allows SSH from approved IPs
+
+
+```
+
+## Directory Structure
+```
+.
+├── apptier.tf          # Application tier configuration
+├── bastion.tf         # Bastion host configuration
+├── datatier.tf        # Database tier configuration
+├── networking.tf      # VPC and network configuration
+├── outputs.tf         # Output values
+├── providers.tf       # AWS provider configuration
+├── security_groups.tf # Security group configurations
+├── variables.tf       # Input variables
+└── webtier.tf        # Web tier configuration
+
+
+```
 
 ## Testing the Infrastructure
 
@@ -67,21 +91,8 @@ mysql -h database-master.xxx.eu-west-2.rds.amazonaws.com -u mydb -p
 
 # Connect to slave (read-only)
 mysql -h database-slave.xxx.eu-west-2.rds.amazonaws.com -u mydb -p
-```
 
-## Directory Structure
-```
-.
-├── apptier.tf          # Application tier configuration
-├── bastion.tf         # Bastion host configuration
-├── datatier.tf        # Database tier configuration
-├── networking.tf      # VPC and network configuration
-├── outputs.tf         # Output values
-├── providers.tf       # AWS provider configuration
-├── security_groups.tf # Security group configurations
-├── variables.tf       # Input variables
-└── webtier.tf        # Web tier configuration
-```
+'''
 
 ## Important Notes
 1. Web tier instances only accept HTTP traffic from the internet-facing ALB
@@ -112,60 +123,6 @@ terraform apply
 ```bash
 terraform destroy
 ```
-
-This project implements a secure three-tier architecture on AWS using Terraform. The architecture follows AWS best practices for security, scalability, and high availability.
-
-## Architecture Overview
-
-### Network Layout
-- VPC with CIDR: 10.0.0.0/16
-- 2 Public Subnets (eu-west-2a, eu-west-2b) for web tier and bastion host
-- 2 Private Subnets (eu-west-2a, eu-west-2b) for application and database tiers
-- Internet Gateway for public internet access
-- NAT Gateway in public subnet for private subnet internet access
-
-### Components by Tier
-
-#### Access Tier (Public Subnets)
-- Bastion Host (in eu-west-2a)
-- NAT Gateway (in eu-west-2b)
-- Internet-facing Application Load Balancer
-
-#### Frontend Tier (Private Subnets)
-- Auto Scaling Group for web servers
-- Minimum 2, Maximum 4 instances
-- Distributed across both AZs
-- Handles HTTP/HTTPS traffic
-- Protected by security group allowing ports 80/443
-
-#### Backend Tier (Private Subnets)
-- Auto Scaling Group for application servers
-- Minimum 2, Maximum 4 instances
-- Distributed across both AZs
-- Handles business logic on port 8080
-- Internal Application Load Balancer
-- Protected by security group allowing only frontend access
-
-#### Database Tier (Private Subnets)
-- Master Database (in private subnet eu-west-2a)
-  * MySQL 8.0
-  * Handles write operations
-  * 20GB GP2 storage
-- Read Replica (in private subnet eu-west-2b)
-  * Synchronizes with master
-  * Handles read operations
-  * Provides failover capability
-- Shares private subnets with application tier
-- Protected by security group allowing only backend access
-
-### Security Features
-1. All application components in private subnets
-2. Bastion host for secure administrative access
-3. Security groups with least privilege access:
-   - Web tier: Allows HTTP/HTTPS from internet
-   - App tier: Allows traffic only from web tier
-   - Database: Allows traffic only from app tier
-   - Bastion: Allows SSH from approved IPs
 
 ### High Availability
 - Components distributed across two Availability Zones
