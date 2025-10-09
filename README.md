@@ -8,15 +8,6 @@ This project implements a secure, scalable three-tier architecture on AWS using 
 - AWS CLI configured
 - SSH key pair for EC2 instances
 
-## Variables
-Important variables that need to be set:
-- `aws_region`: AWS region (default: eu-west-2)
-- `instance_type`: EC2 instance type (default: t3.micro)
-- `key_pair_name`: SSH key pair name
-- `db_name`: Database name
-- `db_username`: Database username
-- `db_password`: Database password
-
 ## Architecture Overview
 
 ### Network Layer
@@ -82,6 +73,15 @@ Important variables that need to be set:
 └── webtier.tf        # Web tier configuration
 ```
 
+## Variables
+Important variables that need to be set:
+- `aws_region`: AWS region (default: eu-west-2)
+- `instance_type`: EC2 instance type (default: t3.micro)
+- `key_pair_name`: SSH key pair name
+- `db_name`: Database name
+- `db_username`: Database username
+- `db_password`: Database password
+  
 ## Usage
 1. Clone the repository
 2. Initialize Terraform:
@@ -111,7 +111,7 @@ ssh -i cba_keypair.pem ec2-user@<bastion-public-ip>
 ### 2. Testing Web Tier
 Copy your internet-facing load balancer DNS Link
 ```bash
-Open in web browser:
+#Open in web browser:
 http://internet-facing-lb-xxx.eu-west-2.elb.amazonaws.com
 ```
 
