@@ -2,6 +2,21 @@
 
 This project implements a secure, scalable three-tier architecture on AWS using Terraform. The architecture consists of web, application, and database tiers distributed across multiple availability zones for high availability.
 
+## Prerequisites
+- AWS Account
+- Terraform installed in VS Code
+- AWS CLI configured
+- SSH key pair for EC2 instances
+
+## Variables
+Important variables that need to be set:
+- `aws_region`: AWS region (default: eu-west-2)
+- `instance_type`: EC2 instance type (default: t3.micro)
+- `key_pair_name`: SSH key pair name
+- `db_name`: Database name
+- `db_username`: Database username
+- `db_password`: Database password
+
 ## Architecture Overview
 
 ### Network Layer
@@ -47,12 +62,16 @@ This project implements a secure, scalable three-tier architecture on AWS using 
    - Database: Allows traffic only from app tier
    - Bastion: Allows SSH from approved IPs
 
+### High Availability
+- Components distributed across two Availability Zones
+- Auto Scaling Groups for frontend and backend
+- Database replication across AZs
+- Load balancers for traffic distribution
 
+## Project Structure
 ```
-
-## Directory Structure
-```
-├── apptier.tf         # Application tier configuration
+.
+├── apptier.tf          # Application tier configuration
 ├── bastion.tf         # Bastion host configuration
 ├── datatier.tf        # Database tier configuration
 ├── networking.tf      # VPC and network configuration
@@ -61,9 +80,22 @@ This project implements a secure, scalable three-tier architecture on AWS using 
 ├── security_groups.tf # Security group configurations
 ├── variables.tf       # Input variables
 └── webtier.tf        # Web tier configuration
-
-
 ```
+
+## Usage
+1. Clone the repository
+2. Initialize Terraform:
+   ```bash
+   terraform init
+   ```
+3. Review the plan:
+   ```bash
+   terraform plan
+   ```
+4. Apply the configuration:
+   ```bash
+   terraform apply
+   ```
 
 ## Testing the Infrastructure
 
@@ -90,8 +122,7 @@ mysql -h database-master.xxx.eu-west-2.rds.amazonaws.com -u mydb -p
 
 # Connect to slave (read-only)
 mysql -h database-slave.xxx.eu-west-2.rds.amazonaws.com -u mydb -p
-
-'''
+```
 
 ## Important Notes
 1. Web tier instances only accept HTTP traffic from the internet-facing ALB
@@ -122,42 +153,6 @@ terraform apply
 ```bash
 terraform destroy
 ```
-
-### High Availability
-- Components distributed across two Availability Zones
-- Auto Scaling Groups for frontend and backend
-- Database replication across AZs
-- Load balancers for traffic distribution
-
-## Prerequisites
-- AWS Account
-- Terraform installed
-- AWS CLI configured
-- SSH key pair for EC2 instances
-
-## Variables
-Important variables that need to be set:
-- `aws_region`: AWS region (default: eu-west-2)
-- `instance_type`: EC2 instance type (default: t3.micro)
-- `key_pair_name`: SSH key pair name
-- `db_name`: Database name
-- `db_username`: Database username
-- `db_password`: Database password
-
-## Usage
-1. Clone the repository
-2. Initialize Terraform:
-   ```bash
-   terraform init
-   ```
-3. Review the plan:
-   ```bash
-   terraform plan
-   ```
-4. Apply the configuration:
-   ```bash
-   terraform apply
-   ```
 
 ## Access and Management
 - Administrative access via bastion host
