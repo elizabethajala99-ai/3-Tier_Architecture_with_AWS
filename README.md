@@ -96,6 +96,10 @@ Important variables that need to be set:
    ```bash
    terraform apply
    ```
+5. Destroy Infrastructure:
+   ```bash
+   terraform destroy
+   ```
 
 ## Testing the Infrastructure
 
@@ -110,7 +114,7 @@ From bastion host:
 # Test internal ALB
 curl internal-app-internal-lb-xxx.eu-west-2.elb.amazonaws.com:8080/app.html
 
-# SSH to app instances (if needed)
+# SSH to app instances
 ssh -i cba_keypair.pem ec2-user@<app-instance-private-ip>
 ```
 
@@ -131,28 +135,6 @@ mysql -h database-slave.xxx.eu-west-2.rds.amazonaws.com -u mydb -p
 4. All instances use t3.micro instance type
 5. RDS instances are encrypted at rest
 6. Proper master-slave replication is configured for the database
-
-## Infrastructure Management
-
-### Initialize Terraform
-```bash
-terraform init
-```
-
-### Plan Changes
-```bash
-terraform plan
-```
-
-### Apply Changes
-```bash
-terraform apply
-```
-
-### Destroy Infrastructure
-```bash
-terraform destroy
-```
 
 ## Access and Management
 - Administrative access via bastion host
